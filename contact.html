@@ -74,10 +74,41 @@
             <p class="text-gray-400 mb-12">Have a question, feedback, or want to collaborate? Reach out to us.</p>
 
             <div class="space-y-6">
+                <!-- Message -->
+                <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
+                    <h2 class="text-lg font-semibold mb-2">Send a message</h2>
+                    <p class="text-sm text-gray-400 mb-5">We reply by email.</p>
+                    <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="space-y-4">
+                        <input type="hidden" name="access_key" value="9a59e72b-c010-40b4-a02b-794f9ba2b34b">
+                        <input type="hidden" name="subject" value="ORIC Labs contact form">
+                        <input type="hidden" name="from_name" value="oriclabs.com">
+                        <!-- Left empty by people; filled in by scripts that complete every field. -->
+                        <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        <div>
+                            <label for="contact-name" class="inline-block text-sm font-medium text-gray-300 mb-2">Name</label>
+                            <input id="contact-name" name="name" type="text" required autocomplete="name" class="w-full rounded-lg bg-gray-950 border border-gray-700 px-4 py-2.5 text-gray-100 text-sm">
+                        </div>
+                        <div>
+                            <label for="contact-email" class="inline-block text-sm font-medium text-gray-300 mb-2">Email</label>
+                            <input id="contact-email" name="email" type="email" required autocomplete="email" class="w-full rounded-lg bg-gray-950 border border-gray-700 px-4 py-2.5 text-gray-100 text-sm">
+                        </div>
+                        <div>
+                            <label for="contact-message" class="inline-block text-sm font-medium text-gray-300 mb-2">Message</label>
+                            <textarea id="contact-message" name="message" rows="6" required class="w-full rounded-lg bg-gray-950 border border-gray-700 px-4 py-2.5 text-gray-100 text-sm"></textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <button type="submit" class="px-5 py-2.5 bg-saffron-500 text-gray-950 font-semibold rounded-lg hover:bg-saffron-400 transition-colors text-sm">Send message</button>
+                            <p id="contact-sent" role="status" class="text-sm text-green-400"></p>
+                            <p id="contact-failed" role="alert" class="text-sm text-yellow-400"></p>
+                        </div>
+                        <p class="text-xs text-gray-400">Your name, email and message go to us through Web3Forms, which forwards them by email. See the <a href="privacy.html" class="text-saffron-400 hover:text-saffron-300">privacy policy</a>.</p>
+                    </form>
+                </div>
+
                 <!-- Email -->
                 <div class="bg-gray-900 border border-gray-800 rounded-2xl p-8">
                     <h2 class="text-lg font-semibold mb-2">Email</h2>
-                    <p class="text-sm text-gray-400 mb-5">For general inquiries, feedback, or collaboration proposals.</p>
+                    <p class="text-sm text-gray-400 mb-5">If you would rather write from your own mail program.</p>
                     <a href="mailto:info@oriclabs.com" class="inline-flex items-center gap-2 px-5 py-2.5 bg-saffron-500 text-gray-950 font-semibold rounded-lg hover:bg-saffron-400 transition-colors text-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                         info@oriclabs.com
@@ -135,6 +166,42 @@
         var mobileMenu = document.getElementById('mobile-menu');
         menuBtn.addEventListener('click', function() { mobileMenu.classList.toggle('hidden'); });
         mobileMenu.querySelectorAll('a').forEach(function(link) { link.addEventListener('click', function() { mobileMenu.classList.add('hidden'); }); });
+    </script>
+    <script>
+        // Without this script the form still works: the browser posts it and
+        // Web3Forms shows its own confirmation page. With it, the reader stays here.
+        (function () {
+            var form = document.getElementById('contact-form');
+            var sent = document.getElementById('contact-sent');
+            var failed = document.getElementById('contact-failed');
+            var button = form.querySelector('button[type=submit]');
+            form.addEventListener('submit', function (event) {
+                event.preventDefault();
+                var fields = {};
+                new FormData(form).forEach(function (value, key) { fields[key] = value; });
+                sent.textContent = '';
+                failed.textContent = '';
+                button.disabled = true;
+                button.textContent = 'Sending';
+                fetch(form.action, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify(fields)
+                })
+                    .then(function (response) { return response.json().then(function (body) { return response.ok && body.success; }); })
+                    .catch(function () { return false; })
+                    .then(function (ok) {
+                        button.disabled = false;
+                        button.textContent = 'Send message';
+                        if (ok) {
+                            form.reset();
+                            sent.textContent = 'Message sent. We will reply by email.';
+                        } else {
+                            failed.textContent = 'The message was not sent. Check your connection and send it again; what you wrote is still here.';
+                        }
+                    });
+            });
+        })();
     </script>
 </body>
 </html>
