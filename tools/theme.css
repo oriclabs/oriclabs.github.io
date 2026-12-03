@@ -1,0 +1,40 @@
+/* Colour roles for both modes. Every colour class the pages use (gray,
+   saffron, green, yellow) reads one of these, so a page needs no light-mode
+   overrides of its own. The neutrals and the green and amber are the ones the
+   BioLang sites use; saffron is ORIC Labs' own. Each text colour meets
+   WCAG AA (4.5:1) on every surface it is used on, in both modes. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --o-bg: 16 22 35;
+  --o-panel: 24 32 49;
+  --o-panel-soft: 34 44 64;
+  --o-border: 44 55 76;
+  --o-border-strong: 62 75 99;
+  --o-text: 230 234 240;
+  --o-dim: 170 180 195;
+  --o-muted: 148 160 178;
+  --o-saffron-text: 255 170 77;
+  --o-saffron-text-strong: 255 197 128;
+  --o-green-text: 95 208 143;
+  --o-amber-text: 240 181 74;
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --o-bg: 243 245 244;
+  --o-panel: 255 255 255;
+  --o-panel-soft: 233 237 235;
+  --o-border: 217 223 220;
+  --o-border-strong: 185 194 190;
+  --o-text: 22 32 42;
+  --o-dim: 70 83 95;
+  --o-muted: 92 105 117;
+  --o-saffron-text: 143 74 0;
+  --o-saffron-text-strong: 111 57 0;
+  --o-green-text: 26 107 67;
+  --o-amber-text: 138 90 0;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
