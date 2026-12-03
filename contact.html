@@ -6,29 +6,6 @@
     <title>Contact - ORIC Labs</title>
     <meta name="description" content="Get in touch with ORIC Labs. Reach out for questions, feedback, or collaboration.">
     <link rel="icon" type="image/svg+xml" href="icon.svg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        saffron: {
-                            50: '#fff8f0',
-                            100: '#fff0db',
-                            200: '#ffddb3',
-                            300: '#ffc580',
-                            400: '#ffaa4d',
-                            500: '#FF9933',
-                            600: '#e68a2e',
-                            700: '#cc7a29',
-                            800: '#995c1f',
-                            900: '#663d14',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
         body { font-family: 'Inter', sans-serif; }
@@ -52,6 +29,7 @@
         .theme-toggle { transition: transform 0.2s ease; }
         .theme-toggle:hover { transform: scale(1.1); }
     </style>
+    <link rel="stylesheet" href="site.css">
     <script>
         (function() {
             var t = localStorage.getItem('oric-theme') || 'dark';
