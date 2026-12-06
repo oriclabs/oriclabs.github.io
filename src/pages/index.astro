@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Origin from '../components/Origin.astro';
 
 const projects = [
     {
@@ -77,10 +76,10 @@ const getLink = 'inline-flex items-center rounded-md border border-gray-700 px-3
 ---
 <Base title="ORIC Labs - Open Research & Informatics Collective" description="ORIC Labs builds open-source tools for biological computing, language processing, and intelligent research." current="home">
 
-    <section class="px-6 pt-28 md:pt-36 pb-10 md:pb-12">
-        <div class="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] gap-x-10 gap-y-10 items-center">
+    <section class="px-6 pt-28 md:pt-32 pb-12">
+        <div class="max-w-6xl mx-auto">
             <div>
-                <h1 class="wide text-[2.5rem] sm:text-5xl lg:text-[4rem] leading-[1.04] font-extrabold tracking-tight max-w-[15ch]">
+                <h1 class="text-4xl md:text-5xl leading-tight font-bold max-w-[22ch]">
                     Open-source tools for biological research
                 </h1>
                 <p class="mt-7 text-lg md:text-xl text-gray-300 max-w-[50ch]">
@@ -97,20 +96,17 @@ const getLink = 'inline-flex items-center rounded-md border border-gray-700 px-3
                     <a href="https://github.com/oriclabs" target="_blank" rel="noopener" class="px-5 py-3 rounded-md border border-gray-700 text-white font-medium hover:border-saffron-500 hover:text-saffron-400 transition-colors">ORIC Labs on GitHub</a>
                 </div>
             </div>
-            <div class="max-w-[22rem] md:max-w-none w-full mx-auto">
-                <Origin />
-            </div>
         </div>
     </section>
 
     <section id="projects" class="px-6 pt-12 pb-20 md:pb-24 scroll-mt-16">
         <div class="max-w-6xl mx-auto">
-            <h2 class="wide text-3xl md:text-4xl font-extrabold tracking-tight">Projects</h2>
+            <h2 class="text-3xl md:text-4xl font-bold">Projects</h2>
             <div class="mt-10 border-t border-gray-800">
                 {projects.map((project) => (
                     <article class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-12 gap-y-4 py-10 md:py-12 border-b border-gray-800">
                         <div>
-                            <h3 class="wide text-4xl md:text-5xl font-extrabold tracking-tight">{project.name}</h3>
+                            <h3 class="text-2xl md:text-3xl font-bold">{project.name}</h3>
                             <p class="mt-2 text-gray-400">{project.kind}</p>
                         </div>
                         <div>
@@ -129,12 +125,12 @@ const getLink = 'inline-flex items-center rounded-md border border-gray-700 px-3
 
     <section id="extensions" class="px-6 py-20 md:py-24 scroll-mt-16 bg-gray-900">
         <div class="max-w-6xl mx-auto">
-            <h2 class="wide text-3xl md:text-4xl font-extrabold tracking-tight">Extensions</h2>
+            <h2 class="text-3xl md:text-4xl font-bold">Extensions</h2>
             <p class="mt-3 text-gray-300 max-w-[60ch]">Browser tools and web apps, each with its own repository.</p>
             <ul class="mt-10 border-t border-gray-800">
                 {extensions.map((tool) => (
                     <li class="grid md:grid-cols-[10rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1fr)_minmax(0,25rem)] gap-x-10 gap-y-4 py-8 border-b border-gray-800">
-                        <h3 class="wide text-xl font-extrabold tracking-tight">{tool.name}</h3>
+                        <h3 class="text-xl font-bold">{tool.name}</h3>
                         <div>
                             <p class="text-gray-300 max-w-[56ch]">{tool.about}</p>
                             <a href={tool.source} target="_blank" rel="noopener" class={`mt-2 inline-block text-sm ${textLink}`}>Source code<span class="sr-only"> for {tool.name}</span></a>
