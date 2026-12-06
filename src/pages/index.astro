@@ -1,0 +1,154 @@
+---
+import Base from '../layouts/Base.astro';
+import Origin from '../components/Origin.astro';
+
+const projects = [
+    {
+        name: 'biolang',
+        kind: 'Language and toolkit',
+        about: 'A programming language and toolkit for biological computing and bioinformatics research.',
+        links: [
+            { label: 'biolang.dev', href: 'https://biolang.dev' },
+            { label: 'Source on GitHub', href: 'https://github.com/oriclabs/biolang' },
+        ],
+    },
+    {
+        name: 'ibid',
+        kind: 'Browser extension and website',
+        about: 'From Latin <em>ibidem</em> (&ldquo;in the same place&rdquo;). A cross-browser extension and web platform for intelligent research and citation management.',
+        links: [
+            { label: 'ibid.tools', href: 'https://ibid.tools' },
+            { label: 'Source on GitHub', href: 'https://github.com/oriclabs/ibid' },
+        ],
+    },
+];
+
+// `href: null` is a version that is not out yet.
+const extensions = [
+    {
+        name: 'biopeek',
+        about: 'A private, local-first viewer for FASTA, FASTQ, VCF, BED, GFF/GTF, SAM, CSV, and TSV files. Nothing is uploaded.',
+        source: 'https://github.com/oriclabs/biopeek',
+        get: [
+            { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/biopeek/dpeahehokmlmjabfladeafoidnfaodai' },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/oigjgmjlhbagjpkcocadlddpidjhpgmj' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/addon/biopeek/' },
+            { label: 'Web app', href: 'https://biolang.dev/viewer' },
+        ],
+    },
+    {
+        name: 'biogist',
+        about: 'Finds genes, variants, accessions, and datasets in papers or pasted scientific text, with details, citations, and exports.',
+        source: 'https://github.com/oriclabs/biogist',
+        get: [
+            { label: 'Chrome', href: null },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/lfehcnajbejpckdcinlgjdjdnhfjbdph' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/addon/biogist/' },
+            { label: 'Web app', href: 'https://biolang.dev/biogist' },
+        ],
+    },
+    {
+        name: 'biokhoj',
+        about: 'A personal research radar. Watches PubMed and related sources for genes, drugs, variants, pathways, authors, and topics.',
+        source: 'https://github.com/oriclabs/biokhoj',
+        get: [
+            { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/biokhoj/joabebeooikdbjnheamlbcnjlodoaflb' },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/pehdloipblabliilcdagdgimodipepap' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/addon/biokhoj/' },
+            { label: 'Web app', href: 'https://biolang.dev/biokhoj/' },
+        ],
+    },
+    {
+        name: 'ibid',
+        about: 'Citation manager. Cross-browser extension and web platform for intelligent research and citation management.',
+        source: 'https://github.com/oriclabs/ibid',
+        get: [
+            { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/ldfpipkkpgknnfidnnflpdcdkjbjlbch' },
+            { label: 'Brave', href: 'https://chromewebstore.google.com/detail/ldfpipkkpgknnfidnnflpdcdkjbjlbch' },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/ibid-%E2%80%94-citation-manager/hiocfefpndjnicfcchahjdighckanhmj' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/en-US/firefox/addon/ibid-citation-manager/' },
+            { label: 'Web app', href: null },
+        ],
+    },
+];
+
+const textLink = 'font-medium text-saffron-400 underline decoration-1 underline-offset-4 decoration-saffron-400/40 hover:decoration-current';
+const getLink = 'inline-flex items-center rounded-md border border-gray-700 px-3 py-1.5 text-sm font-medium text-white hover:border-saffron-500 hover:text-saffron-400 transition-colors';
+---
+<Base title="ORIC Labs - Open Research & Informatics Collective" description="ORIC Labs builds open-source tools for biological computing, language processing, and intelligent research." current="home">
+
+    <section class="px-6 pt-28 md:pt-36 pb-10 md:pb-12">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] gap-x-10 gap-y-10 items-center">
+            <div>
+                <h1 class="wide text-[2.5rem] sm:text-5xl lg:text-[4rem] leading-[1.04] font-extrabold tracking-tight max-w-[15ch]">
+                    Open-source tools for biological research
+                </h1>
+                <p class="mt-7 text-lg md:text-xl text-gray-300 max-w-[50ch]">
+                    ORIC Labs, the Open Research &amp; Informatics Collective, makes a programming
+                    language for bioinformatics, browser tools for sequence files and papers, and a
+                    citation manager.
+                </p>
+                <p class="mt-4 text-gray-400 max-w-[50ch]">
+                    <i>oriC</i> is the origin of replication, where a bacterial chromosome starts
+                    copying itself. We build from origins too.
+                </p>
+                <div class="mt-9 flex flex-wrap gap-3">
+                    <a href="/#projects" class="px-5 py-3 rounded-md bg-saffron-500 text-gray-950 font-semibold hover:bg-saffron-400 transition-colors">See the projects</a>
+                    <a href="https://github.com/oriclabs" target="_blank" rel="noopener" class="px-5 py-3 rounded-md border border-gray-700 text-white font-medium hover:border-saffron-500 hover:text-saffron-400 transition-colors">ORIC Labs on GitHub</a>
+                </div>
+            </div>
+            <div class="max-w-[22rem] md:max-w-none w-full mx-auto">
+                <Origin />
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="px-6 pt-12 pb-20 md:pb-24 scroll-mt-16">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="wide text-3xl md:text-4xl font-extrabold tracking-tight">Projects</h2>
+            <div class="mt-10 border-t border-gray-800">
+                {projects.map((project) => (
+                    <article class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-12 gap-y-4 py-10 md:py-12 border-b border-gray-800">
+                        <div>
+                            <h3 class="wide text-4xl md:text-5xl font-extrabold tracking-tight">{project.name}</h3>
+                            <p class="mt-2 text-gray-400">{project.kind}</p>
+                        </div>
+                        <div>
+                            <p class="text-lg text-gray-300 max-w-[58ch]" set:html={project.about} />
+                            <p class="mt-5 flex flex-wrap gap-x-7 gap-y-2">
+                                {project.links.map((link) => (
+                                    <a href={link.href} target="_blank" rel="noopener" class={textLink}>{link.label}</a>
+                                ))}
+                            </p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section id="extensions" class="px-6 py-20 md:py-24 scroll-mt-16 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="wide text-3xl md:text-4xl font-extrabold tracking-tight">Extensions</h2>
+            <p class="mt-3 text-gray-300 max-w-[60ch]">Browser tools and web apps, each with its own repository.</p>
+            <ul class="mt-10 border-t border-gray-800">
+                {extensions.map((tool) => (
+                    <li class="grid md:grid-cols-[10rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1fr)_minmax(0,25rem)] gap-x-10 gap-y-4 py-8 border-b border-gray-800">
+                        <h3 class="wide text-xl font-extrabold tracking-tight">{tool.name}</h3>
+                        <div>
+                            <p class="text-gray-300 max-w-[56ch]">{tool.about}</p>
+                            <a href={tool.source} target="_blank" rel="noopener" class={`mt-2 inline-block text-sm ${textLink}`}>Source code<span class="sr-only"> for {tool.name}</span></a>
+                        </div>
+                        <div class="md:col-start-2 lg:col-start-auto flex flex-wrap content-start gap-2 lg:justify-end" role="group" aria-label={`Get ${tool.name}`}>
+                            {tool.get.map((place) => place.href
+                                ? <a href={place.href} target="_blank" rel="noopener" class={getLink}>{place.label}</a>
+                                : <span class="inline-flex items-center rounded-md border border-dashed border-gray-700 px-3 py-1.5 text-sm text-gray-400">{place.label}<span class="ml-1">soon</span></span>
+                            )}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
+</Base>

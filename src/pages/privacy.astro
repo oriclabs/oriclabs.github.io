@@ -1,0 +1,286 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Privacy Policy - ORIC Labs" description="Privacy policy for ORIC Labs extensions and services. Learn what data we collect, how we use it, and your rights." current="privacy">
+    <!-- Header -->
+    <section class="px-6 pt-28 md:pt-36 pb-10">
+        <div class="max-w-6xl mx-auto">
+            <h1 class="wide text-4xl md:text-5xl font-extrabold tracking-tight">Privacy Policy</h1>
+            <p class="mt-3 text-gray-400">Last updated: December 2026</p>
+        </div>
+    </section>
+
+    <!-- General Policy -->
+    <section class="py-8 px-6">
+        <div class="max-w-6xl mx-auto">
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-6 md:p-8 mb-16 max-w-4xl">
+                <h2 class="semi-wide text-2xl font-bold mb-4">Our Commitment</h2>
+                <p class="text-gray-300 mb-8 max-w-[68ch]">ORIC Labs ("we", "us", "our") is committed to protecting your privacy. This policy describes what data our extensions and services collect, how it is used, and your rights regarding that data.</p>
+                <div class="grid sm:grid-cols-2 gap-x-10 gap-y-6">
+                    <div>
+                        <p class="font-semibold text-white">Open Source</p>
+                        <p class="mt-1 text-gray-300">All extensions are open source. You can inspect exactly what data is accessed in the source code.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white">No Data Sales</p>
+                        <p class="mt-1 text-gray-300">We do not sell, share, or monetize any user data. Your data is never provided to third-party advertisers.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white">No Tracking</p>
+                        <p class="mt-1 text-gray-300">No analytics, telemetry, or tracking scripts are included in our tools unless explicitly noted per extension. Our websites count page views with Cloudflare Web Analytics, which sets no cookies and collects no personal data.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white">Local First</p>
+                        <p class="mt-1 text-gray-300">Data stays on your device unless a feature explicitly requires network access, which is always documented.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- General Sections -->
+            <div class="space-y-10 mb-16 max-w-4xl">
+                <div>
+                    <h2 class="semi-wide text-xl font-bold mb-3"><span class="text-gray-400 mr-2">1.</span>Information We Collect</h2>
+                    <div class="text-gray-300 space-y-3 max-w-[68ch]">
+                        <p>Our extensions are designed with a privacy-first approach. The specific data accessed varies by extension and is detailed in the per-extension sections below. In general:</p>
+                        <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                            <li>We do not collect personal information (name, email, address) through our extensions.</li>
+                            <li>We do not access browsing history beyond what is required for the extension's stated functionality.</li>
+                            <li>Any data processed is stored locally in your browser using standard browser storage APIs (localStorage, IndexedDB).</li>
+                            <li>If an extension requires network requests, only the minimum necessary data is transmitted, and this is documented below.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="semi-wide text-xl font-bold mb-3"><span class="text-gray-400 mr-2">2.</span>How We Use Information</h2>
+                    <div class="text-gray-300 space-y-3 max-w-[68ch]">
+                        <p>Any data accessed by our extensions is used solely to provide the extension's core functionality. We do not use your data for:</p>
+                        <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                            <li>Advertising or ad targeting</li>
+                            <li>User profiling or behavioral analysis</li>
+                            <li>Sale or transfer to third parties</li>
+                            <li>Any purpose unrelated to the extension's functionality</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="semi-wide text-xl font-bold mb-3"><span class="text-gray-400 mr-2">3.</span>Data Storage & Security</h2>
+                    <div class="text-gray-300 space-y-3 max-w-[68ch]">
+                        <p>All data is stored locally on your device using your browser's built-in storage mechanisms. We do not operate external servers that store user data. Your data is protected by your browser's security model and your device's own security.</p>
+                        <p>When you uninstall an extension, all locally stored data associated with it is removed by the browser.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="semi-wide text-xl font-bold mb-3"><span class="text-gray-400 mr-2">4.</span>Your Rights</h2>
+                    <div class="text-gray-300 space-y-3 max-w-[68ch]">
+                        <p>You have full control over your data:</p>
+                        <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                            <li><strong class="text-gray-300">Access:</strong> All data is stored locally and accessible through your browser's developer tools.</li>
+                            <li><strong class="text-gray-300">Delete:</strong> Clear extension data at any time through your browser settings, or uninstall the extension entirely.</li>
+                            <li><strong class="text-gray-300">Portability:</strong> Since data is stored locally, it is inherently under your control.</li>
+                            <li><strong class="text-gray-300">Inspect:</strong> All extensions are open source. Review the code on <a href="https://github.com/oriclabs" class="text-saffron-400 hover:text-saffron-300 underline underline-offset-2">GitHub</a> to verify our claims.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="semi-wide text-xl font-bold mb-3"><span class="text-gray-400 mr-2">5.</span>Third-Party Services</h2>
+                    <div class="text-gray-300 space-y-3 max-w-[68ch]">
+                        <p>Some extensions may interact with third-party APIs to provide functionality (e.g., querying biological databases). In these cases:</p>
+                        <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                            <li>Only the minimum data required for the query is sent (e.g., search terms).</li>
+                            <li>No personal identifiers are included in API requests.</li>
+                            <li>Third-party services are governed by their own privacy policies.</li>
+                            <li>Which extensions use third-party services is documented in the extension-specific sections below.</li>
+                            <li>The contact form on this website sends the name, email address and message you type to Web3Forms, which forwards them to us by email. Nothing is sent unless you submit the form.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="semi-wide text-xl font-bold mb-3"><span class="text-gray-400 mr-2">6.</span>Children's Privacy</h2>
+                    <div class="text-gray-300 space-y-3 max-w-[68ch]">
+                        <p>Our extensions do not knowingly collect any personal information from children under 13. Since our extensions do not collect personal information from any users, they are safe for use by all ages.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="semi-wide text-xl font-bold mb-3"><span class="text-gray-400 mr-2">7.</span>Changes to This Policy</h2>
+                    <div class="text-gray-300 space-y-3 max-w-[68ch]">
+                        <p>We may update this privacy policy from time to time. Changes will be reflected on this page with an updated "Last updated" date. Significant changes will be communicated through our GitHub repositories.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Per-Extension Privacy Details -->
+            <h2 class="wide text-3xl font-extrabold tracking-tight mb-8">Extension-Specific Details</h2>
+
+            <div class="space-y-10 mb-16 max-w-4xl">
+
+                <!-- ibid -->
+                <div class="border-t border-gray-800 pt-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div>
+                            <h3 class="wide text-2xl font-extrabold tracking-tight">ibid</h3>
+                            <p class="mt-1 text-gray-400">Browser extension (Chrome, Edge, Firefox) & Web App</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-x-10 gap-y-6 text-gray-300">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What data is accessed</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>Page content on the active tab (to extract citations and references)</li>
+                                <li>Page URL and title (to associate citations with their source)</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">How data is stored</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>All extracted data is stored locally in your browser's storage (localStorage / IndexedDB)</li>
+                                <li>No data is transmitted to external servers</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">Permissions required</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">activeTab</code> &mdash; to read the current page's content when you activate the extension</li>
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">storage</code> &mdash; to save your citations and preferences locally</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-gray-300"><span class="font-semibold text-white">In short:</span> No remote data collection. No tracking. Local storage only.</p>
+                </div>
+
+                <!-- biopeek -->
+                <div class="border-t border-gray-800 pt-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div>
+                            <h3 class="wide text-2xl font-extrabold tracking-tight">biopeek</h3>
+                            <p class="mt-1 text-gray-400">biolang extension (Chrome, Edge, Firefox)</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-x-10 gap-y-6 text-gray-300">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What data is accessed</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>Biological data structures on the current page for inspection and preview</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">How data is stored</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>Data is processed in-memory only; nothing is persisted or stored</li>
+                                <li>No data is transmitted to external servers</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">Permissions required</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">activeTab</code> &mdash; to read biological data on the current page</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-gray-300"><span class="font-semibold text-white">In short:</span> No data collection. No storage. No network requests.</p>
+                </div>
+
+                <!-- biogist -->
+                <div class="border-t border-gray-800 pt-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div>
+                            <h3 class="wide text-2xl font-extrabold tracking-tight">biogist</h3>
+                            <p class="mt-1 text-gray-400">biolang extension (Chrome, Edge, Firefox)</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-x-10 gap-y-6 text-gray-300">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What data is accessed</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>Page content and selected text, scanned for biological entities</li>
+                                <li>Document metadata (title, author) when available</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">How data is stored</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>Summaries are processed locally and may be saved to browser local storage</li>
+                                <li>No document content is sent to external servers</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">Permissions required</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">activeTab</code> &mdash; to read page content for entity detection</li>
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">storage</code> &mdash; to save pinned entities and display preferences locally</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-gray-300"><span class="font-semibold text-white">In short:</span> No remote data collection. No tracking. Local storage only.</p>
+                </div>
+
+                <!-- biokhoj -->
+                <div class="border-t border-gray-800 pt-8">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div>
+                            <h3 class="wide text-2xl font-extrabold tracking-tight">biokhoj</h3>
+                            <p class="mt-1 text-gray-400">biolang extension (Chrome, Edge, Firefox)</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-x-10 gap-y-6 text-gray-300">
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">What data is accessed</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>Search queries you enter into the biokhoj search interface</li>
+                                <li>Selected text on pages when using the "search this" feature</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">How data is stored</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li>Search history is stored locally in browser storage</li>
+                                <li>Search results are cached locally for performance</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">Network requests</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li><strong class="text-yellow-400">Search queries are sent to external biological databases</strong> (e.g., NCBI, UniProt) to fetch results</li>
+                                <li>Only the search term is transmitted &mdash; no personal identifiers, cookies, or browser fingerprints</li>
+                                <li>These third-party databases have their own privacy policies</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">Permissions required</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">activeTab</code> &mdash; to read selected text for search</li>
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">storage</code> &mdash; to save search history and cache results</li>
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">host permissions</code> &mdash; to query biological database APIs</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="mt-6 text-gray-300"><span class="font-semibold text-white">In short:</span> Search queries sent externally. No personal data transmitted. No tracking.</p>
+                </div>
+            </div>
+
+            <!-- Contact -->
+            <div class="border-t border-gray-800 pt-10 max-w-4xl">
+                <h2 class="semi-wide text-2xl font-bold mb-3">Contact Us</h2>
+                <p class="text-gray-300 mb-3">If you have questions about this privacy policy or our data practices, you can reach us through:</p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="https://github.com/oriclabs" target="_blank" rel="noopener" class="text-lg font-medium text-saffron-400 underline decoration-1 underline-offset-4 decoration-saffron-400/40 hover:decoration-current">GitHub Issues</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+</Base>

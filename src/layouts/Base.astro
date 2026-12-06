@@ -1,0 +1,76 @@
+---
+// The frame every page shares: head, theme, nav, footer and their scripts.
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+    title: string;
+    description?: string;
+    noindex?: boolean;
+    current?: 'home' | 'contact' | 'privacy';
+}
+const { title, description, noindex = false, current } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{title}</title>
+    {description && <meta name="description" content={description}>}
+    {noindex && <meta name="robots" content="noindex">}
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+    <script is:inline>
+        (function() {
+            // Your choice if you made one, otherwise the system's.
+            var t = localStorage.getItem('oric-theme') ||
+                (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.setAttribute('data-theme', t);
+        })();
+    </script>
+</head>
+<body class="bg-gray-950 text-gray-100 min-h-screen flex flex-col">
+
+    <Nav current={current} />
+
+    <main class="flex-1">
+<slot />
+    </main>
+
+    <Footer current={current} />
+
+    <script is:inline>
+        // Theme toggle
+        function updateThemeIcons() {
+            var theme = document.documentElement.getAttribute('data-theme') || 'dark';
+            document.getElementById('icon-sun').classList.toggle('hidden', theme !== 'dark');
+            document.getElementById('icon-moon').classList.toggle('hidden', theme !== 'light');
+        }
+        updateThemeIcons();
+        document.getElementById('theme-toggle').addEventListener('click', function() {
+            var current = document.documentElement.getAttribute('data-theme') || 'dark';
+            var next = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            localStorage.setItem('oric-theme', next);
+            updateThemeIcons();
+        });
+
+        // Mobile menu
+        var menuBtn = document.getElementById('mobile-menu-btn');
+        var mobileMenu = document.getElementById('mobile-menu');
+        function setMenu(open) {
+            mobileMenu.classList.toggle('hidden', !open);
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        menuBtn.addEventListener('click', function() { setMenu(mobileMenu.classList.contains('hidden')); });
+        mobileMenu.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() { setMenu(false); });
+        });
+    </script>
+    <slot name="scripts" />
+</body>
+</html>
