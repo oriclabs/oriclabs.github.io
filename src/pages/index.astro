@@ -1,213 +1,154 @@
 ---
 import Base from '../layouts/Base.astro';
+import Origin from '../components/Origin.astro';
+
+const projects = [
+    {
+        name: 'biolang',
+        kind: 'Language and toolkit',
+        about: 'A programming language and toolkit for biological computing and bioinformatics research.',
+        links: [
+            { label: 'biolang.dev', href: 'https://biolang.dev' },
+            { label: 'Source on GitHub', href: 'https://github.com/oriclabs/biolang' },
+        ],
+    },
+    {
+        name: 'ibid',
+        kind: 'Browser extension and website',
+        about: 'From Latin <em>ibidem</em> (&ldquo;in the same place&rdquo;). A cross-browser extension and web platform for intelligent research and citation management.',
+        links: [
+            { label: 'ibid.tools', href: 'https://ibid.tools' },
+            { label: 'Source on GitHub', href: 'https://github.com/oriclabs/ibid' },
+        ],
+    },
+];
+
+// `href: null` is a version that is not out yet.
+const extensions = [
+    {
+        name: 'biopeek',
+        about: 'A private, local-first viewer for FASTA, FASTQ, VCF, BED, GFF/GTF, SAM, CSV, and TSV files. Nothing is uploaded.',
+        source: 'https://github.com/oriclabs/biopeek',
+        get: [
+            { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/biopeek/dpeahehokmlmjabfladeafoidnfaodai' },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/oigjgmjlhbagjpkcocadlddpidjhpgmj' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/addon/biopeek/' },
+            { label: 'Web app', href: 'https://biolang.dev/viewer' },
+        ],
+    },
+    {
+        name: 'biogist',
+        about: 'Finds genes, variants, accessions, and datasets in papers or pasted scientific text, with details, citations, and exports.',
+        source: 'https://github.com/oriclabs/biogist',
+        get: [
+            { label: 'Chrome', href: null },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/lfehcnajbejpckdcinlgjdjdnhfjbdph' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/addon/biogist/' },
+            { label: 'Web app', href: 'https://biolang.dev/biogist' },
+        ],
+    },
+    {
+        name: 'biokhoj',
+        about: 'A personal research radar. Watches PubMed and related sources for genes, drugs, variants, pathways, authors, and topics.',
+        source: 'https://github.com/oriclabs/biokhoj',
+        get: [
+            { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/biokhoj/joabebeooikdbjnheamlbcnjlodoaflb' },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/pehdloipblabliilcdagdgimodipepap' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/addon/biokhoj/' },
+            { label: 'Web app', href: 'https://biolang.dev/biokhoj/' },
+        ],
+    },
+    {
+        name: 'ibid',
+        about: 'Citation manager. Cross-browser extension and web platform for intelligent research and citation management.',
+        source: 'https://github.com/oriclabs/ibid',
+        get: [
+            { label: 'Chrome', href: 'https://chromewebstore.google.com/detail/ldfpipkkpgknnfidnnflpdcdkjbjlbch' },
+            { label: 'Brave', href: 'https://chromewebstore.google.com/detail/ldfpipkkpgknnfidnnflpdcdkjbjlbch' },
+            { label: 'Edge', href: 'https://microsoftedge.microsoft.com/addons/detail/ibid-%E2%80%94-citation-manager/hiocfefpndjnicfcchahjdighckanhmj' },
+            { label: 'Firefox', href: 'https://addons.mozilla.org/en-US/firefox/addon/ibid-citation-manager/' },
+            { label: 'Web app', href: null },
+        ],
+    },
+];
+
+const textLink = 'font-medium text-saffron-400 underline decoration-1 underline-offset-4 decoration-saffron-400/40 hover:decoration-current';
+const getLink = 'inline-flex items-center rounded-md border border-gray-700 px-3 py-1.5 text-sm font-medium text-white hover:border-saffron-500 hover:text-saffron-400 transition-colors';
 ---
 <Base title="ORIC Labs - Open Research & Informatics Collective" description="ORIC Labs builds open-source tools for biological computing, language processing, and intelligent research." current="home">
-    <!-- Hero -->
-    <section class="hero-bg pt-32 pb-20 px-6">
-        <div class="max-w-6xl mx-auto text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-saffron-500/10 border border-saffron-500/20 text-saffron-400 text-sm mb-8">
-                <span class="w-1.5 h-1.5 rounded-full bg-saffron-500 animate-pulse"></span>
-                Open Source
-            </div>
-            <h1 class="text-5xl md:text-7xl font-800 tracking-tight mb-6">
-                <span class="gradient-text">ORIC</span> Labs
-            </h1>
-            <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mx-auto mb-4 font-light">
-                Open Research &amp; Informatics Collective
-            </p>
-            <p class="text-sm text-gray-400 italic max-w-md mx-auto mb-4">
-                oriC &mdash; the origin of replication in biology. We build from origins too.
-            </p>
-            <p class="text-base text-gray-400 max-w-xl mx-auto mb-10">
-                Building open-source tools for biological computing, language processing, and intelligent research.
-            </p>
-            <div class="flex flex-wrap justify-center gap-4">
-                <a href="/#projects" class="px-6 py-3 bg-saffron-500 text-gray-950 font-semibold rounded-lg hover:bg-saffron-400 transition-colors">
-                    Explore Projects
-                </a>
-                <a href="https://github.com/oriclabs" target="_blank" rel="noopener" class="px-6 py-3 border border-gray-700 text-gray-300 font-medium rounded-lg hover:border-saffron-500/50 hover:text-saffron-400 transition-colors">
-                    View on GitHub
-                </a>
-            </div>
-        </div>
-    </section>
 
-    <!-- Projects -->
-    <section id="projects" class="py-24 px-6">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Projects</h2>
-                <p class="text-gray-400 max-w-lg mx-auto">Core projects driving our research and tooling</p>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8">
-
-                <!-- biolang -->
-                <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-8">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-saffron-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <a href="https://biolang.dev" target="_blank" rel="noopener" class="text-gray-400 hover:text-saffron-500 transition-colors" title="Website">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                            </a>
-                            <a href="https://github.com/oriclabs/biolang" target="_blank" rel="noopener" class="text-gray-400 hover:text-saffron-500 transition-colors" title="GitHub">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2">biolang</h3>
-                    <p class="text-gray-400 mb-6">A programming language and toolkit for biological computing and bioinformatics research.</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">language</span>
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">bioinformatics</span>
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">open-source</span>
-                    </div>
-                </div>
-
-                <!-- ibid -->
-                <div class="card-hover bg-gray-900 border border-gray-800 rounded-2xl p-8">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 rounded-xl bg-saffron-500/10 border border-saffron-500/20 flex items-center justify-center">
-                            <svg class="w-6 h-6 text-saffron-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <a href="https://ibid.tools" target="_blank" rel="noopener" class="text-gray-400 hover:text-saffron-500 transition-colors" title="Website">
-                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                            </a>
-                            <a href="https://github.com/oriclabs/ibid" target="_blank" rel="noopener" class="text-gray-400 hover:text-saffron-500 transition-colors" title="GitHub">
-                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    <h3 class="text-2xl font-bold mb-2">ibid</h3>
-                    <p class="text-gray-400 mb-6">From Latin <em class="text-gray-300">ibidem</em> ("in the same place"). A cross-browser extension and web platform for intelligent research and citation management.</p>
-                    <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">browser extension</span>
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">chrome</span>
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">firefox</span>
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">edge</span>
-                        <span class="px-3 py-1 text-xs rounded-full bg-gray-800 text-gray-400 border border-gray-700">website</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Extensions -->
-    <section id="extensions" class="py-24 px-6 bg-gray-900/30">
-        <div class="max-w-6xl mx-auto">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-4xl font-bold mb-4">Extensions</h2>
-                <p class="text-gray-400 max-w-lg mx-auto">Browser tools and web apps, each with its own repository</p>
-            </div>
-
-            <!-- research tools -->
-            <div class="mb-12">
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-2 h-2 rounded-full bg-saffron-500"></div>
-                    <h3 class="text-xl font-semibold text-gray-300">research tools</h3>
-                </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                    <!-- biopeek -->
-                    <div class="card-hover bg-gray-900 border border-gray-800 rounded-xl p-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-9 h-9 rounded-lg bg-saffron-500/10 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-saffron-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
-                            </div>
-                            <h4 class="font-semibold">biopeek</h4>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-4">A private, local-first viewer for FASTA, FASTQ, VCF, BED, GFF/GTF, SAM, CSV, and TSV files. Nothing is uploaded.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://github.com/oriclabs/biopeek" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-saffron-500/30 text-saffron-400">
-                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                View repo
-                            </a>
-                            <a href="https://chromewebstore.google.com/detail/biopeek/dpeahehokmlmjabfladeafoidnfaodai" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Chrome</a>
-                            <a href="https://microsoftedge.microsoft.com/addons/detail/oigjgmjlhbagjpkcocadlddpidjhpgmj" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Edge</a>
-                            <a href="https://addons.mozilla.org/addon/biopeek/" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Firefox</a>
-                            <a href="https://biolang.dev/viewer" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">PWA</a>
-                        </div>
-                    </div>
-
-                    <!-- biogist -->
-                    <div class="card-hover bg-gray-900 border border-gray-800 rounded-xl p-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-9 h-9 rounded-lg bg-saffron-500/10 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-saffron-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                            </div>
-                            <h4 class="font-semibold">biogist</h4>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-4">Finds genes, variants, accessions, and datasets in papers or pasted scientific text, with details, citations, and exports.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://github.com/oriclabs/biogist" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-saffron-500/30 text-saffron-400">
-                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                View repo
-                            </a>
-                            <span class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Chrome</span>
-                            <a href="https://microsoftedge.microsoft.com/addons/detail/lfehcnajbejpckdcinlgjdjdnhfjbdph" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Edge</a>
-                            <a href="https://addons.mozilla.org/addon/biogist/" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Firefox</a>
-                            <a href="https://biolang.dev/biogist" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">PWA</a>
-                        </div>
-                    </div>
-
-                    <!-- biokhoj -->
-                    <div class="card-hover bg-gray-900 border border-gray-800 rounded-xl p-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-9 h-9 rounded-lg bg-saffron-500/10 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-saffron-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                            </div>
-                            <h4 class="font-semibold">biokhoj</h4>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-4">A personal research radar. Watches PubMed and related sources for genes, drugs, variants, pathways, authors, and topics.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://github.com/oriclabs/biokhoj" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-saffron-500/30 text-saffron-400">
-                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                View repo
-                            </a>
-                            <a href="https://chromewebstore.google.com/detail/biokhoj/joabebeooikdbjnheamlbcnjlodoaflb" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Chrome</a>
-                            <a href="https://microsoftedge.microsoft.com/addons/detail/pehdloipblabliilcdagdgimodipepap" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Edge</a>
-                            <a href="https://addons.mozilla.org/addon/biokhoj/" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">Firefox</a>
-                            <a href="https://biolang.dev/biokhoj/" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">PWA</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ibid extension -->
+    <section class="px-6 pt-28 md:pt-36 pb-10 md:pb-12">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] gap-x-10 gap-y-10 items-center">
             <div>
-                <div class="flex items-center gap-3 mb-6">
-                    <div class="w-2 h-2 rounded-full bg-saffron-500"></div>
-                    <h3 class="text-xl font-semibold text-gray-300">Ibid - Citation Manager</h3>
+                <h1 class="wide text-[2.5rem] sm:text-5xl lg:text-[4rem] leading-[1.04] font-extrabold tracking-tight max-w-[15ch]">
+                    Open-source tools for biological research
+                </h1>
+                <p class="mt-7 text-lg md:text-xl text-gray-300 max-w-[50ch]">
+                    ORIC Labs, the Open Research &amp; Informatics Collective, makes a programming
+                    language for bioinformatics, browser tools for sequence files and papers, and a
+                    citation manager.
+                </p>
+                <p class="mt-4 text-gray-400 max-w-[50ch]">
+                    <i>oriC</i> is the origin of replication, where a bacterial chromosome starts
+                    copying itself. We build from origins too.
+                </p>
+                <div class="mt-9 flex flex-wrap gap-3">
+                    <a href="/#projects" class="px-5 py-3 rounded-md bg-saffron-500 text-gray-950 font-semibold hover:bg-saffron-400 transition-colors">See the projects</a>
+                    <a href="https://github.com/oriclabs" target="_blank" rel="noopener" class="px-5 py-3 rounded-md border border-gray-700 text-white font-medium hover:border-saffron-500 hover:text-saffron-400 transition-colors">ORIC Labs on GitHub</a>
                 </div>
-                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-                    <!-- ibid -->
-                    <div class="card-hover bg-gray-900 border border-gray-800 rounded-xl p-6">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="w-9 h-9 rounded-lg bg-saffron-500/10 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-saffron-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9"/></svg>
-                            </div>
-                            <h4 class="font-semibold">Ibid - Citation Manager</h4>
-                        </div>
-                        <p class="text-sm text-gray-400 mb-4">Cross-browser extension and web platform for intelligent research and citation management.</p>
-                        <div class="flex flex-wrap gap-2">
-                            <a href="https://github.com/oriclabs/ibid" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-saffron-500/30 text-saffron-400">
-                                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
-                                View repo
-                            </a>
-                            <a href="https://chromewebstore.google.com/detail/ldfpipkkpgknnfidnnflpdcdkjbjlbch" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400 hover:border-saffron-500/50 hover:text-saffron-400 transition-colors">Chrome</a>
-                            <a href="https://chromewebstore.google.com/detail/ldfpipkkpgknnfidnnflpdcdkjbjlbch" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400 hover:border-saffron-500/50 hover:text-saffron-400 transition-colors">Brave</a>
-                            <a href="https://microsoftedge.microsoft.com/addons/detail/ibid-%E2%80%94-citation-manager/hiocfefpndjnicfcchahjdighckanhmj" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400 hover:border-saffron-500/50 hover:text-saffron-400 transition-colors">Edge</a>
-                            <a href="https://addons.mozilla.org/en-US/firefox/addon/ibid-citation-manager/" target="_blank" rel="noopener" class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400 hover:border-saffron-500/50 hover:text-saffron-400 transition-colors">Firefox</a>
-                            <span class="ext-badge inline-flex items-center gap-1 px-3 py-1 text-xs rounded-full border border-gray-700 text-gray-400">PWA</span>
-                        </div>
-                    </div>
-                </div>
+            </div>
+            <div class="max-w-[22rem] md:max-w-none w-full mx-auto">
+                <Origin />
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
+    <section id="projects" class="px-6 pt-12 pb-20 md:pb-24 scroll-mt-16">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="wide text-3xl md:text-4xl font-extrabold tracking-tight">Projects</h2>
+            <div class="mt-10 border-t border-gray-800">
+                {projects.map((project) => (
+                    <article class="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-12 gap-y-4 py-10 md:py-12 border-b border-gray-800">
+                        <div>
+                            <h3 class="wide text-4xl md:text-5xl font-extrabold tracking-tight">{project.name}</h3>
+                            <p class="mt-2 text-gray-400">{project.kind}</p>
+                        </div>
+                        <div>
+                            <p class="text-lg text-gray-300 max-w-[58ch]" set:html={project.about} />
+                            <p class="mt-5 flex flex-wrap gap-x-7 gap-y-2">
+                                {project.links.map((link) => (
+                                    <a href={link.href} target="_blank" rel="noopener" class={textLink}>{link.label}</a>
+                                ))}
+                            </p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </div>
+    </section>
+
+    <section id="extensions" class="px-6 py-20 md:py-24 scroll-mt-16 bg-gray-900">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="wide text-3xl md:text-4xl font-extrabold tracking-tight">Extensions</h2>
+            <p class="mt-3 text-gray-300 max-w-[60ch]">Browser tools and web apps, each with its own repository.</p>
+            <ul class="mt-10 border-t border-gray-800">
+                {extensions.map((tool) => (
+                    <li class="grid md:grid-cols-[10rem_minmax(0,1fr)] lg:grid-cols-[10rem_minmax(0,1fr)_minmax(0,25rem)] gap-x-10 gap-y-4 py-8 border-b border-gray-800">
+                        <h3 class="wide text-xl font-extrabold tracking-tight">{tool.name}</h3>
+                        <div>
+                            <p class="text-gray-300 max-w-[56ch]">{tool.about}</p>
+                            <a href={tool.source} target="_blank" rel="noopener" class={`mt-2 inline-block text-sm ${textLink}`}>Source code<span class="sr-only"> for {tool.name}</span></a>
+                        </div>
+                        <div class="md:col-start-2 lg:col-start-auto flex flex-wrap content-start gap-2 lg:justify-end" role="group" aria-label={`Get ${tool.name}`}>
+                            {tool.get.map((place) => place.href
+                                ? <a href={place.href} target="_blank" rel="noopener" class={getLink}>{place.label}</a>
+                                : <span class="inline-flex items-center rounded-md border border-dashed border-gray-700 px-3 py-1.5 text-sm text-gray-400">{place.label}<span class="ml-1">soon</span></span>
+                            )}
+                        </div>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </section>
+
 </Base>
