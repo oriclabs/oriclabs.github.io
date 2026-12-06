@@ -1,8 +1,8 @@
-// Builds site.css. Run tools/build-css.sh after adding or removing classes
-// in any page; the site itself is published as plain files.
+// Tailwind builds the stylesheet from the classes used in src/; Astro runs it
+// through PostCSS on every build.
 //
 // The colour classes keep their Tailwind names but read the roles defined in
-// tools/theme.css, which hold a light and a dark value each.
+// src/styles/site.css, which hold a light and a dark value each.
 const role = (name) => `rgb(var(--o-${name}) / <alpha-value>)`;
 const saffron = {
   50: '#fff8f0',
@@ -20,7 +20,7 @@ const saffron = {
 const onSaffron = '#16202a';
 
 module.exports = {
-  content: ['./*.html'],
+  content: ['./src/**/*.astro'],
   theme: {
     extend: {
       colors: { saffron },

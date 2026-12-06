@@ -1,0 +1,19 @@
+---
+interface Props { current?: 'home' | 'contact' | 'privacy' }
+const { current } = Astro.props;
+---
+    <footer class="py-12 px-6 border-t border-gray-800/50">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <img src="/icon.svg" alt="ORIC Labs" class="w-6 h-6 rounded">
+                <span class="text-sm text-gray-400">ORIC Labs &mdash; Open Research &amp; Informatics Collective</span>
+            </div>
+            <div class="flex items-center gap-6 text-sm text-gray-400">
+                {current !== 'home' && <a href="/" class="hover:text-saffron-500 transition-colors">Home</a>}
+                <a href="/privacy" class="hover:text-saffron-500 transition-colors">Privacy</a>
+                <a href="/contact" class="hover:text-saffron-500 transition-colors">Contact</a>
+                <a href="https://github.com/oriclabs" target="_blank" rel="noopener" class="hover:text-saffron-500 transition-colors">GitHub</a>
+                <span>&copy; <script is:inline>document.write(new Date().getFullYear())</script> ORIC Labs</span>
+            </div>
+        </div>
+    </footer>

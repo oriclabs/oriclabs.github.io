@@ -35,6 +35,38 @@
   --o-amber-text: 138 90 0;
 }
 
+/* Shared by every page. They come before Tailwind, as the pages' own <style>
+   blocks did, so a utility class still wins where both apply. */
+body { font-family: 'Inter', sans-serif; }
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+.gradient-text { color: rgb(var(--o-saffron-text)); }
+
+.card-hover {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(255, 153, 51, 0.15);
+}
+
+.hero-bg {
+    background: radial-gradient(ellipse at top, rgba(255, 153, 51, 0.08) 0%, transparent 60%);
+}
+
+.ext-badge {
+    transition: background-color 0.15s ease;
+}
+.ext-badge:hover {
+    background-color: #FF9933;
+    color: #16202a;
+}
+
+.theme-toggle { transition: transform 0.2s ease; }
+.theme-toggle:hover { transform: scale(1.1); }
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
