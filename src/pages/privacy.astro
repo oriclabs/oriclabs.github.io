@@ -160,7 +160,7 @@ import Base from '../layouts/Base.astro';
                     <div class="flex items-center gap-3 mb-4">
                         <div>
                             <h3 class="text-2xl font-bold">biopeek</h3>
-                            <p class="mt-1 text-gray-400">biolang extension (Chrome, Edge, Firefox)</p>
+                            <p class="mt-1 text-gray-400">browser extension (Chrome, Edge, Firefox) and web app (peek.biolang.dev)</p>
                         </div>
                     </div>
 
@@ -168,25 +168,38 @@ import Base from '../layouts/Base.astro';
                         <div>
                             <h4 class="font-semibold text-white mb-2">What data is accessed</h4>
                             <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
-                                <li>Biological data structures on the current page for inspection and preview</li>
+                                <li>The files you open in biopeek (dropped, chosen, or from a link you open with it), read in your browser</li>
+                                <li>From the right-click menu, only when you choose it: the address of a link or of the page (<em>Open in biopeek</em>), or the text you selected (<em>Analyze selection in biopeek</em>)</li>
+                                <li>A link to a data file that the biogist extension passes to biopeek when you ask it to</li>
                             </ul>
                         </div>
                         <div>
                             <h4 class="font-semibold text-white mb-2">How data is stored</h4>
                             <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
-                                <li>Data is processed in-memory only; nothing is persisted or stored</li>
-                                <li>No data is transmitted to external servers</li>
+                                <li>In your browser only: your recent files (files under 5 MB are kept so they reopen; for larger ones, the name and, in the web app, the access to the file on disk you gave), your saved sessions and your settings</li>
+                                <li>You can clear the recent files and delete sessions in biopeek, or remove everything by clearing the site's or the extension's data</li>
+                                <li>Your files are not sent to us or to anyone else</li>
                             </ul>
                         </div>
                         <div>
-                            <h4 class="font-semibold text-white mb-2">Permissions required</h4>
+                            <h4 class="font-semibold text-white mb-2">Network requests, only when you ask</h4>
                             <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
-                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">activeTab</code> &mdash; to read biological data on the current page</li>
+                                <li>A file opened from a link is fetched from that link's server</li>
+                                <li>If that server does not allow it, biopeek offers AllOrigins, a public proxy, which then receives the link; only if you choose it</li>
+                                <li>Looking up a sequence at NCBI or UniProt sends them the accession you look up</li>
+                                <li>Links to NCBI, Ensembl, GeneCards and other databases open in a new tab</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-white mb-2">Permissions required (extension)</h4>
+                            <ul class="list-disc pl-5 space-y-1.5 marker:text-gray-400">
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">contextMenus</code> &mdash; for <em>Open in biopeek</em> and <em>Analyze selection in biopeek</em> in the right-click menu; it gives biopeek only the link, page address or selected text you clicked</li>
+                                <li><code class="text-[0.875em] bg-gray-800 px-1.5 py-0.5 rounded text-white">storage</code> &mdash; to keep your settings, recent files and sessions in your browser</li>
                             </ul>
                         </div>
                     </div>
 
-                    <p class="mt-6 text-gray-300"><span class="font-semibold text-white">In short:</span> No data collection. No storage. No network requests.</p>
+                    <p class="mt-6 text-gray-300"><span class="font-semibold text-white">In short:</span> Your files stay on your computer. No analytics, no tracking. Network requests only for links and lookups you ask for.</p>
                 </div>
 
                 <!-- biogist -->
